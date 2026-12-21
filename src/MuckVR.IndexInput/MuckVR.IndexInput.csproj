@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../vendor/OpenVR/openvr_api.cs" Link="OpenVR/openvr_api.cs" />
+    <Compile Include="../Shared/VRIndexFingerSample.cs" Link="Shared/VRIndexFingerSample.cs" />
+    <None Update="actions.json;bindings_knuckles.json;index_input.vrmanifest" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

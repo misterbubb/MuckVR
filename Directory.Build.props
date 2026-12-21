@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionSuffix Condition="'$(VersionSuffix)' == '' and '$(Configuration)' == 'Debug'">dev</VersionSuffix>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <GamePath Condition="'$(GamePath)' == ''">$(MUCK_PATH)</GamePath>
+  </PropertyGroup>
+</Project>

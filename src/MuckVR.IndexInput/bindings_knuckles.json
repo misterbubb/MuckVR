@@ -1,0 +1,13 @@
+{
+  "name": "MuckVR Index Fingers",
+  "controller_type": "knuckles",
+  "description": "Valve Index finger curls for the local MuckVR avatar",
+  "bindings": {
+    "/actions/fingers": {
+      "skeleton": [
+        { "output": "/actions/fingers/in/left", "path": "/user/hand/left/input/skeleton/left" },
+        { "output": "/actions/fingers/in/right", "path": "/user/hand/right/input/skeleton/right" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>MuckVR</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- Compile against a local installation of Muck. -->
+    <ManagedPath>$(GamePath)\Muck_Data\Managed</ManagedPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Shared/VRIndexFingerSample.cs" Link="Shared/VRIndexFingerSample.cs" />
+    <Compile Include="../../vendor/OpenVR/openvr_api.cs" Link="OpenVR/openvr_api.cs" />
+    <ProjectReference Include="../MuckVR.IndexInput/MuckVR.IndexInput.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- BepInEx -->
+    <Reference Include="BepInEx">
+      <HintPath>$(GamePath)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GamePath)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+
+    <!-- Unity -->
+    <Reference Include="UnityEngine"><HintPath>$(ManagedPath)\UnityEngine.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedPath)\UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(ManagedPath)\UnityEngine.PhysicsModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(ManagedPath)\UnityEngine.InputLegacyModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(ManagedPath)\UnityEngine.AudioModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(ManagedPath)\UnityEngine.AnimationModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(ManagedPath)\UnityEngine.UI.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.VRModule"><HintPath>$(ManagedPath)\UnityEngine.VRModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(ManagedPath)\UnityEngine.UIModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(ManagedPath)\UnityEngine.TextRenderingModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(ManagedPath)\UnityEngine.IMGUIModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(ManagedPath)\Unity.TextMeshPro.dll</HintPath><Private>False</Private></Reference>
+
+    <!-- Game -->
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Facepunch.Steamworks.Win64"><HintPath>$(ManagedPath)\Facepunch.Steamworks.Win64.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="CheckMuckReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GamePath)' == ''"
+           Text="Set MUCK_PATH or pass -p:GamePath to your Muck installation with BepInEx 5 installed." />
+    <Error Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')"
+           Text="Missing local game dependency: %(Reference.HintPath). Verify MUCK_PATH and install BepInEx 5." />
+  </Target>
+
+  <Target Name="GeneratePluginVersion" BeforeTargets="CoreCompile">
+    <WriteLinesToFile File="$(IntermediateOutputPath)PluginVersion.g.cs"
+                      Lines="namespace MuckVR { public static partial class PluginInfo { public const string PLUGIN_VERSION = &quot;$(VersionPrefix)&quot;%3B public const string BuildVersion = &quot;$(Version)&quot;%3B } }"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)PluginVersion.g.cs" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CopyIndexInput" AfterTargets="Build">
+    <MSBuild Projects="../MuckVR.IndexInput/MuckVR.IndexInput.csproj" Targets="GetTargetPath"
+             Properties="Configuration=$(Configuration)">
+      <Output TaskParameter="TargetOutputs" ItemName="IndexInputExecutable" />
+    </MSBuild>
+    <ItemGroup>
+      <IndexInputFiles Include="@(IndexInputExecutable)" />
+      <IndexInputFiles Include="@(IndexInputExecutable->'%(RootDir)%(Directory)actions.json')" />
+      <IndexInputFiles Include="@(IndexInputExecutable->'%(RootDir)%(Directory)bindings_knuckles.json')" />
+      <IndexInputFiles Include="@(IndexInputExecutable->'%(RootDir)%(Directory)index_input.vrmanifest')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(IndexInputFiles)" DestinationFolder="$(TargetDir)MuckVR.IndexInput" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

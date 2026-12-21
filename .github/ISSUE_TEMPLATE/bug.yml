@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible problem in MuckVR.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include what you expected, what happened, and how often it occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: List the MuckVR release or commit, Muck build, BepInEx version, headset, controllers, SteamVR version, and other mods. For multiplayer, mention who hosted and which players were in VR.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or video
+      description: Attach BepInEx/LogOutput.log and any relevant session or RecordingCamera log. Remove private information before posting.

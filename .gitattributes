@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.sln text eol=crlf
+*.cs text
+*.csproj text
+*.ps1 text
+*.json text
+*.vrmanifest text
+*.yml text
+*.yaml text
+*.md text
+*.dll binary
+*.exe binary
+*.pdb binary
+*.zip binary
+*.png binary

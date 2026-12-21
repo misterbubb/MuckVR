@@ -1,0 +1,14 @@
+{
+  "source": "builtin",
+  "applications": [
+    {
+      "app_key": "com.mrbub.muckvr.indexinput",
+      "launch_type": "binary",
+      "binary_path_windows": "MuckVR.IndexInput.exe",
+      "is_dashboard_overlay": true,
+      "strings": {
+        "en_us": { "name": "MuckVR Index Finger Tracking" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "action_sets": [
+    { "name": "/actions/fingers", "usage": "leftright" }
+  ],
+  "actions": [
+    { "name": "/actions/fingers/in/left", "type": "skeleton", "skeleton": "/skeleton/hand/left", "requirement": "optional" },
+    { "name": "/actions/fingers/in/right", "type": "skeleton", "skeleton": "/skeleton/hand/right", "requirement": "optional" }
+  ],
+  "default_bindings": [
+    { "controller_type": "knuckles", "binding_url": "bindings_knuckles.json" }
+  ],
+  "localization": [
+    { "language_tag": "en_US", "/actions/fingers": "MuckVR Finger Tracking", "/actions/fingers/in/left": "Left Hand", "/actions/fingers/in/right": "Right Hand" }
+  ]
+}

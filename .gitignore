@@ -1,0 +1,33 @@
+# Build output and packages
+**/bin/
+**/obj/
+/artifacts/
+/release/
+*.dll
+*.exe
+*.pdb
+*.zip
+*.nupkg
+
+# IDE and machine-local settings
+.vs/
+.idea/
+*.suo
+*.user
+*.rsuser
+*.sln.docstates
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.local.props
+
+# Local game installations, runtime settings and reference material
+BepInEx/
+Muck_Data/
+Assembly-CSharp/
+VRMODReferences/
+vivecraft controls for reference/
+.local/
+*.cfg
+*.log
